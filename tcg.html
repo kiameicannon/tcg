@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Mini TCG - Genshin Style</title>
+    <style>
+        body { font-family: Arial; background: #eee; padding: 20px; }
+        button { margin: 5px; padding: 10px; font-size: 16px; }
+        .card { background: white; padding: 10px; margin: 10px 0; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<h2>✨ Mini TCG: Raiden, Sucrose e Neuvillette ✨</h2>
+
+<div id="log" class="card"></div>
+
+<button onclick="attack()">Atacar</button>
+<button onclick="switchChar()">Trocar Personagem</button>
+
+<script>
+let team = [
+    { name: "Raiden Shogun ⚡", hp: 15, atk: 4 },
+    { name: "Sucrose 🍃", hp: 13, atk: 3 },
+    { name: "Neuvillette 🌊", hp: 17, atk: 5 }
+];
+
+let enemies = [
+    { name: "Hilichurl", hp: 10, atk: 2 },
+    { name: "Mage", hp: 14, atk: 3 },
+    { name: "Abyss Guard", hp: 20, atk: 4 }
+];
+
+let currentChar = 0;
+let currentEnemy = 0;
+let logDiv = document.getElementById("log");
+
+function updateLog(text) {
+    logDiv.innerHTML = text.replace(/\n/g, "<br>");
+}
+
+function attack() {
+    let player = team[currentChar];
+    let enemy = enemies[currentEnemy];
+
+    enemy.hp -= player.atk;
+    if (enemy.hp <= 0) {
+        currentEnemy++;
+        if (currentEnemy >= enemies.length) {
+            updateLog("🎉 Você venceu todos os inimigos!");
+            return;
+        }
+        updateLog(`💥 ${player.name} derrotou um inimigo!\nNovo inimigo: ${enemies[currentEnemy].name}`);
+        return;
+    }
+
+    player.hp -= enemy.atk;
+    if (player.hp <= 0) {
+        currentChar++;
+        if (currentChar >= team.length) {
+            updateLog("💀 Seu time morreu... GAME OVER");
+            return;
+        }
+        updateLog(`😵 ${player.name} caiu!\nNovo personagem: ${team[currentChar].name}`);
+        return;
+    }
+
+    updateLog(`${player.name} causou ${player.atk} de dano!\n`
+        + `${enemy.name} agora tem ${enemy.hp} de HP.\n\n`
+        + `O inimigo atacou!\n${player.name} agora tem ${player.hp} de HP.`);
+}
+
+function switchChar() {
+    currentChar = (currentChar + 1) % team.length;
+    updateLog(`🔁 Você trocou para: ${team[currentChar].name}`);
+}
+
+updateLog("Comece o combate! Seu time é Raiden, Sucrose e Neuvillette!");
+</script>
+
+</body>
+</html>
